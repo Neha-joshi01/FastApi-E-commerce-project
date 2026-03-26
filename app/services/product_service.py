@@ -34,22 +34,6 @@ def is_base64_image(value: str) -> bool:
     except Exception:
         return False
 
-
-# def build_product_out_schema(ProductOut, p: Product, agg_row=None, seller_details=None):
-#     out = ProductOut.model_validate(p)
-#
-#     if agg_row is not None:
-#         out.min_price = float(agg_row.min_price) if agg_row.min_price is not None else None
-#         out.min_mrp = float(agg_row.min_mrp) if agg_row.min_mrp is not None else None
-#         out.total_stock = int(agg_row.total_stock or 0)
-#
-#         if agg_row.min_mrp is not None and agg_row.min_price is not None:
-#             out.min_discount_amount = float(agg_row.min_mrp - agg_row.min_price)
-#         else:
-#             out.min_discount_amount = None
-#
-#     out.seller_details = seller_details
-#     return out
 def build_product_out_schema(ProductOut, p: Product, agg_row=None, seller_details=None):
     out = ProductOut.model_validate(p)
 

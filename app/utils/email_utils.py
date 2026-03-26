@@ -1,15 +1,18 @@
+import os
 import smtplib
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from dotenv import load_dotenv
 
-EMAIL_ADDRESS = "vamshiyvu@gmail.com"
-EMAIL_PASSWORD = "rbvtkzklvdpbnziq"
-SMTP_SERVER = "smtp.gmail.com"
-SMTP_PORT = 465
+load_dotenv()
+
+EMAIL_ADDRESS = os.getenv("EMAIL_ADDRESS")
+EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD")
+SMTP_SERVER = os.getenv("SMTP_SERVER")
+SMTP_PORT = int(os.getenv("SMTP_PORT", 465))
 
 
 def send_otp_email(to_email: str, otp: str):
-
     subject = "OTP Verification Code"
 
     html_template = f"""
@@ -63,11 +66,10 @@ def send_otp_email(to_email: str, otp: str):
         with smtplib.SMTP_SSL(SMTP_SERVER, SMTP_PORT) as server:
             server.login(EMAIL_ADDRESS, EMAIL_PASSWORD)
             server.send_message(msg)
-
         print("OTP email sent successfully")
-
     except Exception as e:
         print("Email sending failed:", e)
+
 
 def _send_email(to_email: str, subject: str, body: str, is_html: bool = False):
     print(f"Sending email to {to_email} | Subject: {subject}")
